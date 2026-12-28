@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bokning – Bockön</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f0;
+            color: #333;
+        }
+
+        header {
+            background-color: #304d3b;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 48px;
+            letter-spacing: 6px;
+            margin: 10px;
+        }
+
+        nav {
+            background-color: #e8e8df;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            margin: 15px;
+            color: #304d3b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+nav a.aktiv {
+    background-color: transparent;
+    color: #304d3b;
+    padding: 0 0 5px 0;
+    border-radius: 0;
+    border-bottom: 3px solid #304d3b;
+}
+        main {
+            max-width: 900px;
+            margin: auto;
+           padding: 15px 20px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #304d3b;
+        }
+
+        footer {
+            background-color: #304d3b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+     .startbild {
+    width: 100%;
+    max-width: 900px;
+    height: 400px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    margin: 0 auto;
+    border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+    .startbild {
+        height: 250px;
+    }
+} 
+.sprakval {
+    margin-top: 20px;
+}  
+    .bildgalleri {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.bildgalleri img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.bildgalleri img:hover {
+    opacity: 0.85;
+}
+
+@media (max-width: 700px) {
+    .bildgalleri {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 450px) {
+    .bildgalleri {
+        grid-template-columns: 1fr;
+    }
+}
+#bokningsformular {
+    max-width: 500px;
+    margin: 30px auto;
+    text-align: left;
+}
+
+#bokningsformular label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #304d3b;
+}
+
+#bokningsformular input,
+#bokningsformular textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+#bokningsformular button {
+    display: block;
+    margin: 25px auto;
+    padding: 14px 25px;
+    background-color: #304d3b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#bokningsformular button:hover {
+    background-color: #456b53;
+}
+#bokningskalender {
+    margin: 40px auto;
+    max-width: 900px;
+}
+
+#kalenderAr {
+    padding: 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin: 10px;
+}
+
+#kalenderVeckor {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    margin-top: 20px;
+}
+
+.kalendervecka {
+    padding: 8px 4px;
+    background-color: #e5e5e5;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 12px;
+    color: #333;
+}
+
+@media (max-width: 600px) {
+    #kalenderVeckor {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+#kalenderVeckor {
+    display: block;
+    margin-top: 20px;
+}
+
+.manadsgrupp {
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.manadsgrupp h4 {
+    color: #304d3b;
+    font-size: 17px;
+    margin: 0 0 8px 0;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #ccc;
+}
+
+.manadsrad {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.manadsrad .kalendervecka {
+    min-width: 0;
+    padding: 10px 4px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    .manadsrad {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+    </style>
+<link rel="stylesheet" href="mobil.css">
+</head>
+
+<body>
+
+<header>
+    <h1>BOCKÖN</h1>
+    <p>Semester på en egen ö i Halland</p>
+</header>
+
+<img
+    src="bilder/startbild_bocko.jpeg"
+    alt="Semesterön Bockön i Halland"
+    class="startbild"
+>
+
+
+    <nav>
+<a href="index.html">Hem</a>
+<a href="boendet.html">Boendet</a>
+<a href="bilder.html">Bilder</a>
+<a href="vagbeskrivning.html">Vägbeskrivning</a>
+<a href="bokning.html" class="aktiv" aria-current="page">Bokning</a>
+<div class="sprakval">
+    <a href="index.html">🇸🇪 Svenska</a> |
+    <a href="de.html">🇩🇪 Deutsch</a> |
+    <a href="en.html">🇬🇧 English</a>
+</div>
+    </nav>
+
+<main id="hem">
+
+    <h2>Priser och bokning</h2>
+
+    <h3>Hyrespriser 2027</h3>
+
+    <p>
+        <strong>Lågsäsong</strong><br>
+        Januari – maj samt september – december<br>
+        1 000 € per vecka
+    </p>
+
+    <p>
+        <strong>Högsäsong</strong><br>
+        Juni – augusti<br>
+        1 500 € per vecka
+    </p>
+
+    <h3>Hyresvillkor</h3>
+
+    <p>
+        Uthyrning sker endast veckovis.
+        Bytesdag är lördag, om inget annat
+        har överenskommits.
+    </p>
+
+    <p>
+        Vid bokning betalas minst 50 % av hyran.
+        Resterande belopp ska betalas senast
+        en månad före ankomst.
+    </p>
+<section id="bokningskalender">
+
+    <h3>Lediga veckor</h3>
+
+    <p>
+        Se vilka veckor som är tillgängliga
+        för uthyrning på Bockön.
+    </p>
+
+    <label for="kalenderAr">Välj år:</label>
+
+    <select id="kalenderAr">
+        <option value="2027">2027</option>
+        <option value="2028">2028</option>
+    </select>
+
+    <div id="kalenderVeckor"></div>
+
+    <p>
+        🟢 Ledig &nbsp;
+        🔴 Bokad &nbsp;
+        ⚪ Ej bokningsbar; 
+    </p>
+
+</section>
+    <h3>Bokningsförfrågan</h3>
+
+    <p>
+        Fyll i formuläret nedan för att skicka
+        en bokningsförfrågan.
+    </p>
+<form id="bokningsformular"
+      action="https://api.web3forms.com/submit"
+      method="POST">
+<input type="hidden"
+       name="access_key"
+       value="9d3107ba-72aa-4e3f-b095-4c3ef84abe33">
+
+<input type="hidden"
+       name="subject"
+       value="Bokningsförfrågan Bockö">
+    <label for="namn">Namn *</label>
+    <input type="text" id="namn" name="namn" required>
+
+    <label for="epost">E-postadress *</label>
+    <input type="email" id="epost" name="epost" required>
+
+    <label for="telefon">Telefonnummer *</label>
+    <input type="tel" id="telefon" name="telefon" required>
+
+    <label for="ankomst">Önskat ankomstdatum *</label>
+    <input type="date" id="ankomst" name="ankomst" required>
+
+    <label for="meddelande">Övriga önskemål</label>
+    <textarea id="meddelande" name="meddelande" rows="5"></textarea>
+
+    <button type="submit">
+        Skicka bokningsförfrågan
+    </button>
+
+</form>
+</main>
+
+    <footer>
+        <p>© Bockön – Semester i Halland</p>
+    </footer>
+<script>
+const arVal = document.getElementById("kalenderAr");
+const kalender = document.getElementById("kalenderVeckor");
+
+let bokningar = {};
+
+async function hamtaBokningar() {
+    try {
+        const svar = await fetch("bokningar.json", {
+            cache: "no-store"
+        });
+
+        if (!svar.ok) {
+            throw new Error("Kunde inte läsa bokningar.json");
+        }
+
+        bokningar = await svar.json();
+        visaVeckor();
+
+    } catch (fel) {
+        console.error(fel);
+        kalender.textContent =
+            "Bokningskalendern kunde inte laddas.";
+    }
+}
+function hamtaVeckonummer(datum) {
+    const d = new Date(Date.UTC(
+        datum.getFullYear(),
+        datum.getMonth(),
+        datum.getDate()
+    ));
+
+    d.setUTCDate(d.getUTCDate() + 4 - (d.getUTCDay() || 7));
+
+    const aretsBorjan = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+
+    return Math.ceil(
+        (((d - aretsBorjan) / 86400000) + 1) / 7
+    );
+}
+function visaVeckor() {
+    const ar = Number(arVal.value);
+    const status = bokningar[ar] || {};
+
+    kalender.innerHTML = "";
+const manader = [
+    "Januari", "Februari", "Mars",
+    "April", "Maj", "Juni",
+    "Juli", "Augusti", "September",
+    "Oktober", "November", "December"
+];
+
+let aktuellManad = -1;
+let manadsRad = null;
+    let datum = new Date(ar, 3, 1);
+
+    // Hitta första lördagen i april
+    while (datum.getDay() !== 6) {
+        datum.setDate(datum.getDate() + 1);
+    }
+
+    while (datum.getFullYear() === ar &&
+           datum.getMonth() <= 9) {
+const manad = datum.getMonth();
+
+if (manad !== aktuellManad) {
+
+    aktuellManad = manad;
+
+    const manadsGrupp = document.createElement("div");
+    manadsGrupp.className = "manadsgrupp";
+
+    const rubrik = document.createElement("h4");
+    rubrik.textContent = manader[manad];
+
+    manadsRad = document.createElement("div");
+    manadsRad.className = "manadsrad";
+
+    manadsGrupp.appendChild(rubrik);
+    manadsGrupp.appendChild(manadsRad);
+
+    kalender.appendChild(manadsGrupp);
+}
+        const ankomst = new Date(datum);
+        const avresa = new Date(datum);
+
+        avresa.setDate(avresa.getDate() + 7);
+
+        const datumNyckel =
+            ankomst.getFullYear() + "-" +
+            String(ankomst.getMonth() + 1).padStart(2, "0") + "-" +
+            String(ankomst.getDate()).padStart(2, "0");
+
+        const vecka = document.createElement("div");
+        vecka.className = "kalendervecka";
+
+        if (status.bokade?.includes(datumNyckel)) {
+            vecka.style.backgroundColor = "#e8aaaa";
+            vecka.title = "Bokad";
+
+        } else if (status.reserverade?.includes(datumNyckel)) {
+            vecka.style.backgroundColor = "#f5df91";
+            vecka.title = "Reserverad";
+
+        } else if (status.lediga?.includes(datumNyckel)) {
+            vecka.style.backgroundColor = "#a8d5b0";
+            vecka.title = "Ledig";
+
+        } else {
+            vecka.style.backgroundColor = "#e5e5e5";
+            vecka.title = "Ej bokningsbar";
+        }
+
+        const formatDatum = d =>
+            d.toLocaleDateString("sv-SE");
+
+vecka.innerHTML =
+    "<strong>Vecka " + hamtaVeckonummer(ankomst) + "</strong><br>" +
+    formatDatum(ankomst) + " – " +
+    formatDatum(avresa);
+
+manadsRad.appendChild(vecka);
+
+        datum.setDate(datum.getDate() + 7);
+    }
+}
+
+arVal.addEventListener("change", visaVeckor);
+
+hamtaBokningar();
+</script>
+</body>
+</html>

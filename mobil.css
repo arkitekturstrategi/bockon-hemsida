@@ -1,0 +1,35 @@
+@media (max-width: 600px) {
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 8px 20px;
+        padding: 10px;
+    }
+
+    nav a {
+        white-space: nowrap;
+        margin: 0;
+    }
+
+    .sprakval {
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        margin-top: 5px;
+        margin-bottom: 5px;
+    }
+
+.sprakval a {
+    white-space: nowrap;
+    margin: 0;
+    font-size: 13px;
+}
+
+
+}

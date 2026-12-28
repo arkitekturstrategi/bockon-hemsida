@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vägbeskrivning – Bockön</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f0;
+            color: #333;
+        }
+
+        header {
+            background-color: #304d3b;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 48px;
+            letter-spacing: 6px;
+            margin: 10px;
+        }
+
+        nav {
+            background-color: #e8e8df;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            margin: 15px;
+            color: #304d3b;
+            text-decoration: none;
+            font-weight: bold;
+        }
+nav a.aktiv {
+    background-color: transparent;
+    color: #304d3b;
+    padding: 0 0 5px 0;
+    border-radius: 0;
+    border-bottom: 3px solid #304d3b;
+}
+        main {
+            max-width: 900px;
+            margin: auto;
+           padding: 15px 20px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #304d3b;
+        }
+
+        footer {
+            background-color: #304d3b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+     .startbild {
+    width: 100%;
+    max-width: 900px;
+    height: 400px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    margin: 0 auto;
+    border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+    .startbild {
+        height: 250px;
+    }
+} 
+.sprakval {
+    margin-top: 20px;
+}  
+    .bildgalleri {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.bildgalleri img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.bildgalleri img:hover {
+    opacity: 0.85;
+}
+
+@media (max-width: 700px) {
+    .bildgalleri {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 450px) {
+    .bildgalleri {
+        grid-template-columns: 1fr;
+    }
+}
+    </style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>BOCKÖN</h1>
+    <p>Semester på en egen ö i Halland</p>
+</header>
+
+<img
+    src="bilder/startbild_bocko.jpeg"
+    alt="Semesterön Bockön i Halland"
+    class="startbild"
+>
+
+<nav>
+    </header>
+
+    <nav>
+<a href="index.html">Hem</a>
+<a href="boendet.html">Boendet</a>
+<a href="bilder.html">Bilder</a>
+<a href="vagbeskrivning.html" class="aktiv" aria-current="page">Vägbeskrivning</a>
+<a href="bokning.html">Bokning</a>
+<div class="sprakval">
+    <a href="index.html">🇸🇪 Svenska</a> |
+    <a href="de.html">🇩🇪 Deutsch</a> |
+    <a href="en.html">🇬🇧 English</a>
+</div>
+    </nav>
+
+<main id="hem">
+
+    <h2>Vägbeskrivning till Bockön</h2>
+
+    <p>
+        Bockön ligger i sjön Barken,
+        cirka 2 km från Källsjö kyrka i Falkenbergs kommun, Halland.
+    </p>
+
+    <h3>Hitta till Bockön</h3>
+
+    <p>
+        Man tar sig till Bockön via båt som ligger vid en brygga i 
+        närheten av orten Källsjö. Det finns gott om parkeringsmöjligheter
+        i närheten av bryggan.
+    </p>
+
+<h3>Hitta till bryggan</h3>
+
+<p>
+    <a href="https://maps.app.goo.gl/4evLsZ6y38eSPHgd7"
+       target="_blank"
+       rel="noopener noreferrer">
+        📍 Visa bryggan i Google Maps
+    </a>
+</p>
+
+<h3>Bockö på kartan</h3>
+ <p>
+        Tips: om du inte ser Bockön i Google maps, ändra till satellitvy
+        så dyker den upp.
+</p>
+<p>
+    <a href="https://maps.app.goo.gl/xFScohaTX71KRfeM7"
+       target="_blank"
+       rel="noopener noreferrer">
+        📍 Visa Bockön i Google Maps
+    </a>
+</p>
+
+</main>
+
+    <footer>
+        <p>© Bockön – Semester i Halland</p>
+    </footer>
+
+</body>
+</html>
